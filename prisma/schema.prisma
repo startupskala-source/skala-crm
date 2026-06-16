@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ===================== AUTENTICAÇÃO =====================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  password      String
+  avatar        String?
+  role          String    @default("USER")
+  phone         String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  contacts      Contact[]
+  companies     Company[]
+  leads         Lead[]
+  deals         Deal[]
+  tasks         Task[]
+  activities    Activity[]
+  notes         Note[]
+  sentMessages  Message[]  @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+  notifications Notification[]
+}
+
+// ===================== CONTATOS =====================
+
+model Contact {
+  id            String    @id @default(cuid())
+  name          String
+  email         String?
+  phone         String?
+  mobile        String?
+  position      String?
+  department    String?
+  avatar        String?
+  address       String?
+  city          String?
+  state         String?
+  zipCode       String?
+  country       String?   @default("Brasil")
+  source        String?
+  status        String    @default("ACTIVE")
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  companyId     String?
+  company       Company?  @relation(fields: [companyId], references: [id])
+  leads         Lead[]
+  deals         Deal[]
+  activities    Activity[]
+  contactNotes  Note[]
+  tags          TagOnContact[]
+  emails        Email[]
+}
+
+// ===================== EMPRESAS =====================
+
+model Company {
+  id            String    @id @default(cuid())
+  name          String
+  domain        String?
+  industry      String?
+  size          String?
+  revenue       Float?
+  phone         String?
+  email         String?
+  website       String?
+  logo          String?
+  address       String?
+  city          String?
+  state         String?
+  zipCode       String?
+  country       String?   @default("Brasil")
+  cnpj          String?
+  description   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  contacts      Contact[]
+  leads         Lead[]
+  deals         Deal[]
+  activities    Activity[]
+}
+
+// ===================== LEADS =====================
+
+model Lead {
+  id            String    @id @default(cuid())
+  title         String
+  value         Float?
+  source        String?
+  score         Int       @default(0)
+  priority      String    @default("MEDIUM")
+  expectedCloseDate DateTime?
+  lostReason    String?
+  wonDate       DateTime?
+  lostDate      DateTime?
+  description   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+  companyId     String?
+  company       Company?  @relation(fields: [companyId], references: [id])
+  stageId       String
+  stage         PipelineStage @relation(fields: [stageId], references: [id])
+  activities    Activity[]
+  notes         Note[]
+  tags          TagOnLead[]
+}
+
+// ===================== DEALS =====================
+
+model Deal {
+  id            String    @id @default(cuid())
+  title         String
+  value         Float
+  status        String    @default("OPEN")
+  probability   Int       @default(50)
+  expectedCloseDate DateTime?
+  closedDate    DateTime?
+  lostReason    String?
+  description   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+  companyId     String?
+  company       Company?  @relation(fields: [companyId], references: [id])
+  stageId       String
+  stage         PipelineStage @relation(fields: [stageId], references: [id])
+  activities    Activity[]
+  notes         Note[]
+}
+
+// ===================== PIPELINE =====================
+
+model Pipeline {
+  id            String    @id @default(cuid())
+  name          String
+  description   String?
+  isDefault     Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  stages        PipelineStage[]
+}
+
+model PipelineStage {
+  id            String    @id @default(cuid())
+  name          String
+  color         String    @default("#3B82F6")
+  order         Int
+  probability   Int       @default(50)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  pipelineId    String
+  pipeline      Pipeline  @relation(fields: [pipelineId], references: [id], onDelete: Cascade)
+  leads         Lead[]
+  deals         Deal[]
+}
+
+// ===================== TAREFAS =====================
+
+model Task {
+  id            String    @id @default(cuid())
+  title         String
+  description   String?
+  status        String    @default("TODO")
+  priority      String    @default("MEDIUM")
+  dueDate       DateTime?
+  completedAt   DateTime?
+  category      String    @default("OTHER")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+// ===================== ATIVIDADES =====================
+
+model Activity {
+  id            String    @id @default(cuid())
+  type          String
+  title         String
+  description   String?
+  date          DateTime  @default(now())
+  duration      Int?      // em minutos
+  createdAt     DateTime  @default(now())
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+  companyId     String?
+  company       Company?  @relation(fields: [companyId], references: [id])
+  leadId        String?
+  lead          Lead?     @relation(fields: [leadId], references: [id])
+  dealId        String?
+  deal          Deal?     @relation(fields: [dealId], references: [id])
+}
+
+// ===================== NOTAS =====================
+
+model Note {
+  id            String    @id @default(cuid())
+  content       String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+  leadId        String?
+  lead          Lead?     @relation(fields: [leadId], references: [id])
+  dealId        String?
+  deal          Deal?     @relation(fields: [dealId], references: [id])
+}
+
+// ===================== TAGS =====================
+
+model Tag {
+  id            String    @id @default(cuid())
+  name          String    @unique
+  color         String    @default("#6B7280")
+  createdAt     DateTime  @default(now())
+
+  contacts      TagOnContact[]
+  leads         TagOnLead[]
+}
+
+model TagOnContact {
+  contactId     String
+  contact       Contact   @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  tagId         String
+  tag           Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([contactId, tagId])
+}
+
+model TagOnLead {
+  leadId        String
+  lead          Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  tagId         String
+  tag           Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([leadId, tagId])
+}
+
+// ===================== EMAILS =====================
+
+model Email {
+  id            String    @id @default(cuid())
+  subject       String
+  body          String
+  from          String
+  to            String
+  status        String    @default("DRAFT")
+  sentAt        DateTime?
+  readAt        DateTime?
+  createdAt     DateTime  @default(now())
+
+  // Relacionamentos
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+}
+
+// ===================== MENSAGENS (Chat) =====================
+
+model Message {
+  id            String    @id @default(cuid())
+  content       String
+  isRead        Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+
+  // Relacionamentos
+  senderId      String
+  sender        User      @relation("SentMessages", fields: [senderId], references: [id])
+  receiverId    String
+  receiver      User      @relation("ReceivedMessages", fields: [receiverId], references: [id])
+}
+
+// ===================== NOTIFICAÇÕES =====================
+
+model Notification {
+  id            String    @id @default(cuid())
+  title         String
+  message       String
+  type          String
+  isRead        Boolean   @default(false)
+  link          String?
+  createdAt     DateTime  @default(now())
+
+  // Relacionamentos
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+}
