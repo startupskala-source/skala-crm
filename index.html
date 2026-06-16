@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKALA CRM - Sistema de Gestão</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8edff 50%, #f0f4ff 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      max-width: 680px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+    }
+    .logo span { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -1px; }
+    h1 { font-size: 36px; font-weight: 800; margin-bottom: 4px; }
+    h1 span { background: linear-gradient(135deg, #6366f1, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { font-size: 14px; color: #6366f1; text-transform: uppercase; letter-spacing: 4px; font-weight: 600; margin-bottom: 8px; }
+    .desc { color: #64748b; font-size: 16px; line-height: 1.6; margin-bottom: 40px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .card {
+      background: #fff; border-radius: 16px; padding: 20px 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid rgba(99, 102, 241, 0.1);
+    }
+    .card .icon { font-size: 28px; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .card p { font-size: 13px; color: #94a3b8; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      color: #fff; padding: 14px 32px; border-radius: 12px;
+      text-decoration: none; font-weight: 600; font-size: 15px;
+      transition: all 0.2s; box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: #6366f1; border: 2px solid #6366f1;
+      padding: 12px 28px; border-radius: 12px;
+      text-decoration: none; font-weight: 600; font-size: 15px;
+      margin-left: 12px; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: #6366f1; color: #fff; }
+    .actions { margin-bottom: 40px; }
+    .techs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 20px; }
+    .tech { font-size: 12px; padding: 6px 14px; background: #fff; border-radius: 20px; color: #64748b; border: 1px solid #e2e8f0; }
+    .footer { font-size: 13px; color: #94a3b8; margin-top: 40px; }
+    .footer a { color: #6366f1; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo"><span>SK</span></div>
+    <p class="subtitle">CRM</p>
+    <h1><span>SKALA CRM</span></h1>
+    <p class="desc">
+      Sistema completo de gestão de relacionamento com o cliente.<br>
+      Moderno, rápido e feito para escalar.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Dashboard</h3>
+        <p>KPIs, gráficos e métricas em tempo real</p>
+      </div>
+      <div class="card">
+        <div class="icon">👥</div>
+        <h3>Contatos</h3>
+        <p>Gestão completa de leads e clientes</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔄</div>
+        <h3>Pipeline</h3>
+        <p>Kanban com drag-and-drop</p>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Relatórios</h3>
+        <p>Analytics com gráficos Recharts</p>
+      </div>
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>Chat</h3>
+        <p>Comunicação interna integrada</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Customizável</h3>
+        <p>Dark mode + 6 cores de tema</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="https://github.com/startupskala-source/skala-crm" class="btn" target="_blank">
+        🔗 Ver no GitHub
+      </a>
+    </div>
+
+    <div class="techs">
+      <span class="tech">Next.js 14</span>
+      <span class="tech">TypeScript</span>
+      <span class="tech">Prisma</span>
+      <span class="tech">SQLite</span>
+      <span class="tech">Tailwind CSS</span>
+      <span class="tech">NextAuth</span>
+      <span class="tech">Recharts</span>
+    </div>
+
+    <p class="footer">
+      ✨ SKALA CRM — <a href="https://github.com/startupskala-source/skala-crm" target="_blank">startupskala-source</a>
+    </p>
+  </div>
+</body>
+</html>
